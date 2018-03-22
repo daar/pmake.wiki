@@ -24,7 +24,7 @@ ITM_type = (itLibrary, itExecutable, itInclude, itSubDirectory, itInstall, itTes
 
 pmkItem = record
     next, prev: pointer;
-    vtype: PMK_type;
+    vtype: ITM_type ;
     name: shortstring;
     case word of
       itLibrary:      (srcfile    : string;
