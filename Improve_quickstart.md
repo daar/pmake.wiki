@@ -106,7 +106,7 @@ add_library('pkgname',
 ], []);
 
 // executables
-add_executable('pkgname', 'executable', 'executable.pp', []);
+add_executable('pkgname', 'executable', 'srcfile.pp', []);
 
 // install
 install('$(BINOUTPUTDIR)', '$(PMAKE_PACKAGE_DIR)', 'executable$(EXE)', 'pkgname');
