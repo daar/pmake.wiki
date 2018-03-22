@@ -46,14 +46,14 @@ end;
 
 pmkfile = record
     next, prev: pointer;
-    directory: shortstring;
-    pkgname: shortstring;
-    library: PMK_ListBase;
+    directory : shortstring;
+    pkgname   : shortstring;
+    library   : PMK_ListBase;
     executable: PMK_ListBase;
-    include: PMK_ListBase;
-    subdir: PMK_ListBase;
-    install: PMK_ListBase;
-    test: PMK_ListBase;
+    include   : PMK_ListBase;
+    subdir    : PMK_ListBase;
+    install   : PMK_ListBase;
+    test      : PMK_ListBase;
 end;
 ````
 
