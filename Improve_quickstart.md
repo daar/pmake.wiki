@@ -20,9 +20,9 @@ Once the whole source tree is traversed and all relevant data is extracted, all 
 All parsed data is stored in one big data structure that contains all data that needs to be written to PMake.txt files.  The data structure contains different information depending on the type of source file. By definition there is one package name defined per folder.
 
 ````
-ITM_type = (itLibrary, itExecutable, itInclude, itSubDirectory, itInstall, itTest);
+  ITM_type = (itLibrary, itExecutable, itInclude, itSubDirectory, itInstall, itTest);
 
-pmkItem = record
+  pmkItem = record
     next, prev: pointer;
     vtype: ITM_type ;
     name: shortstring;
@@ -42,19 +42,19 @@ pmkItem = record
 		       srcfile    : string;
 		       depends    : string;
 		       description: string);
-end;
+  end;
 
-pmkFile = record
+  pmkFile = record
     next, prev: pointer;
     directory : shortstring;
     pkgname   : shortstring;
-    library   : PMK_ListBase;
     executable: PMK_ListBase;
-    include   : PMK_ListBase;
-    subdir    : PMK_ListBase;
+    include   : boolean;
     install   : PMK_ListBase;
+    library_  : PMK_ListBase;
+    subdir    : PMK_ListBase;
     test      : PMK_ListBase;
-end;
+  end;
 ````
 
 ## General procedure
