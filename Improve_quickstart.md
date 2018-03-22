@@ -91,10 +91,7 @@ add_subdirectory('subdirectory1');
 add_subdirectory('subdirectory2');
 
 // include files
-include_directories('pkgname', 
-[
-  'directory1'
-]);
+include_directories('pkgname', ['$(PMAKE_CURRENT_SOURCE_DIR)']);
 
 // libraries
 add_library('pkgname', 
