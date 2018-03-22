@@ -4,14 +4,14 @@ The current --quickstart is a very naive way of creating a build environment sui
 
 ## General outline
 
-In general the idea is to scan the source folder starting from the base directory as it is the case now, but making a more thourough analysis by traversing the source tree in reverse. This means that starting from the most deep nested source files the PMake definitions are being created in memory. Items are being added as required. The items that are being monitored are;
+In general the idea is to scan the source folder starting from the base directory as it is the case now, but making a more thourough analysis by traversing the source tree in reverse. This means that starting from the most deep nested source files the PMake definitions are being created in memory. Items are being added as required. The items that are being tracked are;
 
 - units
-- programs/libraries
+- executables/dynamic libraries
 - include files
 - subdirectories
-- install
-- test
+- install targets
+- test files
 
 Once the whole source tree is traversed and all relevant data is stored, all PMake files are saved to their respective locations.
 
@@ -60,9 +60,20 @@ end;
 ## General procedure
 
 - search all folders (excluding the callee folder) starting from the base folder supplied
-- go over each folder and do the following;
-    - search all files according the following file extensions: `*.pp; *.pas; *.inc`
-
+- go over each folder and do the following in this order;
+    1. create a pmkfile variable and add to the list
+    2. search all files according the following file extensions: `*.pp; *.pas; *.inc`
+    3. any found include file is added to the pmkfile
+    4. any found unit file is added to the pmkfile
+    5. any found executable file is added to the pmkfile
+    6. any found dynamic library file is added to the pmkfile
+    7. depending on the folder name (eg `test`) the executable is added as test to the pmkfile
+    8. depending on the user selection, executables are added to as install target to the pmkfile
+    9. if a previous pmkfile definition is found (and any entry above was made, and this folder is a subfolder of the previous definition) then add the subdir command to this previous definition
+    10. proceed to the next folder in the tree
+- once done then traverse the pmkfiles variable and output each PMake.txt file accordingly, however do the following for the PMake.txt in the base folder
+  - write `compiler_minimum_required`
+  - write `project`
 
 ## Out of scope work
 
