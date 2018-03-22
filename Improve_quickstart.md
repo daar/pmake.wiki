@@ -113,7 +113,20 @@ install('$(BINOUTPUTDIR)', '$(PMAKE_PACKAGE_DIR)', 'executable$(EXE)', 'pkgname'
 
 // tests
 add_test('executable', 'srcfile.pp', [], 'test file description');
+````
 
+The root `PMake.txt` file will contain the following to give an example.
+
+````
+compiler_minimum_required(3,0,0);
+project('project name', 'version');
+
+// sub directories
+add_subdirectory('subdirectory1');
+add_subdirectory('subdirectory2');
+
+//create the package
+create_package('$(PMAKE_PROJECT_NAME)-$(PROJECT_VERSION)-$(PMAKE_HOST_SYSTEM_PROCESSOR)-$(PMAKE_HOST_SYSTEM_NAME)', 'package');
 ````
 
 ## Out of scope work
