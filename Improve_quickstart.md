@@ -60,18 +60,18 @@ end;
 ## General procedure
 
 - search all folders (excluding the callee folder) starting from the base folder supplied
-- go over each folder and do the following in this order;
-    1. create a pmkfile variable and add to the list
-    2. search all files according the following file extensions: `*.pp; *.pas; *.inc`
-    3. any found include file is added to the pmkfile
-    4. any found unit file is added to the pmkfile
-    5. any found executable file is added to the pmkfile
-    6. any found dynamic library file is added to the pmkfile
-    7. depending on the folder name (eg `test`) the executable is added as test to the pmkfile
-    8. depending on the user selection, executables are added to as install target to the pmkfile
-    9. if a previous pmkfile definition is found (and any entry above was made, and this folder is a subfolder of the previous definition) then add the subdir command to this previous definition
-    10. proceed to the next folder in the tree
-- once done then traverse the pmkfiles variable and output each PMake.txt file accordingly, however do the following for the PMake.txt in the base folder
+- for each folder do the following in this order;
+    - create a `pmkfile` variable and add to the list
+    - search all files according the following file extensions: `*.pp; *.pas; *.inc`
+    - any found include file is added to the `pmkfile`
+    - any found unit file is added to the `pmkfile`
+    - any found executable file is added to the `pmkfile`
+    - any found dynamic library file is added to the `pmkfile`
+    - depending on the folder name (eg `test`) the executable is added as test to the `pmkfile`
+    - depending on the user selection, executables are added to as install target to the `pmkfile`
+    - if a previous `pmkfile` definition is found (and any entry above was made, and this folder is a subfolder of the previous definition) then add the `add_subdirectory` command to this previous definition
+    - proceed to the next folder in the tree
+- once done then traverse the `pmkfiles` variable and output each `PMake.txt` file accordingly, however do the following for the `PMake.txt` in the base folder
   - write `compiler_minimum_required`
   - write `project`
 
