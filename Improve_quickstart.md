@@ -1,10 +1,10 @@
 # Proposal to improve pmake --quickstart
 
-The current --quickstart is a very naive way of creating a build environment suitable for pmake to build a project. Currently all files are (recursively as option) searched and ordered per folder. Once that is done, all files per folder are parsed and written to a PMake.txt file. Found files are not clustered into one pmake call, but rather for each entry an API call is written. This leads for instance for include files to duplicate calls and for units one line is added each time. This proposal is about improving the generation of PMake.txt and adding additional functionality such as adding calls to `add_subdirectory` and `install`.
+The current --quickstart is a very naïve way of creating a build environment suitable for `pmake` to build a project. Currently all files are (recursively as option) searched and ordered per folder. Once that is done, all files per folder are parsed and written to a `PMake.txt` file. Found files are not clustered into one `pmake` call, but rather for each entry an API call is written. This leads for instance for include files to duplicate calls and for units one line is added each time. This proposal is about improving the generation of `PMake.txt` and adding additional functionality such as adding calls to `add_subdirectory` and `install` and creating a clean and ordered `PMake.txt` file.
 
 ## General outline
 
-In general the idea is to scan the source folder starting from the base directory as it is the case now, but making a more thourough analysis by traversing the source tree in reverse. This means that starting from the most deep nested source files the PMake definitions are being created in memory. Items are being added as required. The items that are being tracked are;
+In general the idea is to scan the source folder starting from the base directory as it is the case now, but making a more thorough analysis by traversing the source tree. To do this the `PMake` definitions are being created in memory. Items are being added as required to a data structure. The items that are being tracked are;
 
 - units
 - executables/dynamic libraries
@@ -13,11 +13,11 @@ In general the idea is to scan the source folder starting from the base director
 - install targets
 - test files
 
-Once the whole source tree is traversed and all relevant data is stored, all PMake files are saved to their respective locations.
+Once the whole source tree is traversed and all relevant data is extracted, all `PMake` files are saved to their respective file locations.
 
 ## PMake data structure
 
-All parsed data is stored in one big datastructure that contains all data that needs to be written to PMake.txt files.  The datastructure contains different information. By definition there is one package name defined per folder.
+All parsed data is stored in one big data structure that contains all data that needs to be written to PMake.txt files.  The data structure contains different information depending on the type of source file. By definition there is one package name defined per folder.
 
 ````
 ITM_type = (itLibrary, itExecutable, itInclude, itSubDirectory, itInstall, itTest);
@@ -44,7 +44,7 @@ pmkItem = record
 		       description: string);
 end;
 
-pmkfile = record
+pmkFile = record
     next, prev: pointer;
     directory : shortstring;
     pkgname   : shortstring;
@@ -59,24 +59,24 @@ end;
 
 ## General procedure
 
-- search all folders (excluding the callee folder) starting from the base folder supplied
+- search all folders (excluding the build folder) starting from the base folder supplied
 - for each folder do the following in this order;
-    - create a `pmkfile` variable and add to the list
+    - create a `pmkFile` variable and add to the list
     - search all files according the following file extensions: `*.pp; *.pas; *.inc`
-    - any found include file is added to the `pmkfile`
-    - any found unit file is added to the `pmkfile`
-    - any found executable file is added to the `pmkfile`
-    - any found dynamic library file is added to the `pmkfile`
-    - depending on the folder name (eg `test`) the executable is added as test to the `pmkfile`
-    - depending on the user selection, executables are added to as install target to the `pmkfile`
-    - if a previous `pmkfile` definition is found (and any entry above was made, and this folder is a subfolder of the previous definition) then add the `add_subdirectory` command to this previous definition
+    - any found include file is added to the `pmkFile`
+    - any found unit file is added to the `pmkFile`
+    - any found executable file is added to the `pmkFile`
+    - any found dynamic library file is added to the `pmkFile`
+    - depending on the folder name (user selectable eg `test`) the executable is added as test to the `pmkFile`
+    - depending on the user selection, executables are added to as install target to the `pmkFile`
+    - if a previous `pmkFile` definition is found (and any entry above was made, and this folder is a subfolder of the previous definition) then add the `add_subdirectory` command to this previous definition
     - proceed to the next folder in the tree
-- once done then traverse the `pmkfiles` variable and output each `PMake.txt` file accordingly, however do the following for the `PMake.txt` in the base folder
+- once done then traverse the `pmkFiles` variable and output each `PMake.txt` file accordingly, however do the following for the `PMake.txt` in the base folder
   - write `compiler_minimum_required` function to `PMake.txt`
   - write `project` function to `PMake.txt`
 
 ## Output
-The output of the `PMake.txt` file is as nicely formatted as possible, making it easy to understand and adjust later. To make it clear that the file has been generated, some additional information is added in the header of the file. An example is shown below.
+The output of the `PMake.txt` file is as nicely formatted as possible, making it easy to understand and adjust manually later. To make it clear that the file has been generated, some additional information is added in the header of the file. An example is shown below.
 
 ````
 (* This file was auto-generated
@@ -138,4 +138,4 @@ create_package('$(PMAKE_PROJECT_NAME)-$(PROJECT_VERSION)-$(PMAKE_HOST_SYSTEM_PRO
 
 ## Out of scope work
 
-- Dependencies are on libraries are not attempted to be resolved. One could add this later, but requires a full resolution of all unit dependecies in all units. Unit names not possible to be resolved from within the project are just skipped.
+- Dependencies are not attempted to be resolved. One could add this later, but requires a full resolution of all unit dependencies in all source files. Unit names not possible to be resolved from within the project are then just skipped.
