@@ -103,10 +103,10 @@ add_library('pkgname',
   'unit2.pas',
   'unit3.pas',
   'unit4.pas'
-], ['']);
+], []);
 
 // executables
-add_executable('pkgname', 'executable', 'executable.pp', ['']);
+add_executable('pkgname', 'executable', 'executable.pp', []);
 
 // install
 install('$(BINOUTPUTDIR)', '$(PMAKE_PACKAGE_DIR)', 'executable$(EXE)', 'pkgname');
