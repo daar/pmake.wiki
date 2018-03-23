@@ -1,6 +1,6 @@
 # Proposal to improve pmake --quickstart
 
-The current --quickstart is a very naïve way of creating a build environment suitable for `pmake` to build a project. Currently all files are (recursively as option) searched and ordered per folder. Once that is done, all files per folder are parsed and written to a `PMake.txt` file. Found files are not clustered into one `pmake` call, but rather for each entry an API call is written. This leads for instance for include files to duplicate calls and for units one line is added each time. This proposal is about improving the generation of `PMake.txt` and adding additional functionality such as adding calls to `add_subdirectory` and `install` and creating a clean and ordered `PMake.txt` file.
+The current --quickstart is a very naïve way of creating a build environment suitable for `pmake` to build a project. Currently all files are (recursively as option) searched and ordered per folder. Once that is done, all files per folder are parsed and written to a `PMake.txt` file. Found files are not clustered into one `pmake` call, but rather for each entry an API call is written. This leads for instance for include files to duplicate calls and for units one line is added each time. This proposal is about improving the generation of `PMake.txt` and adding additional functionality such as adding calls to `add_subdirectory` and `install` and creating a clean and ordered `PMake.txt` file. The result is a number of `PMake.txt` files that are able to be compiled into a `make2`. It is not guaranteed to produce a valid build system.
 
 ## General outline
 
@@ -136,3 +136,4 @@ create_package('$(PMAKE_PROJECT_NAME)-$(PROJECT_VERSION)-$(PMAKE_HOST_SYSTEM_PRO
 ## Out of scope work
 
 - Dependencies are not attempted to be resolved. One could add this later, but requires a full resolution of all unit dependencies in all source files. Unit names not possible to be resolved from within the project are then just skipped.
+- `quickstart` produces a number of `PMake.txt` per folder that contains source files. It does not guarantee a working build system, however it should be possible for simpler projects. For complex projects some manual adjustments are needed. This is considered a too complex task to automate.
