@@ -136,4 +136,4 @@ create_package('$(PMAKE_PROJECT_NAME)-$(PROJECT_VERSION)-$(PMAKE_HOST_SYSTEM_PRO
 ## Out of scope work
 
 - Dependencies are not attempted to be resolved. One could add this later, but requires a full resolution of all unit dependencies in all source files. Unit names not possible to be resolved from within the project are then just skipped.
-- `quickstart` produces a number of `PMake.txt` files one per each folder that contains source files. It does not guarantee a working build system, however it should be possible for simpler projects. For complex projects some manual adjustments are needed. This is considered a too complex task to automate.
+- `quickstart` produces a number of `PMake.txt` files one per each folder that contains source files. It does not guarantee a working build system, however it should work for simple projects. For complex projects some manual adjustments are needed. This is considered a too complex task to automate, plus when conditional compiling is needed there is almost no way to tell how to act upfront.
